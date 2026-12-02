@@ -48,9 +48,9 @@ await check('no AI-augmented or TradingAgents text on rendered page', async () =
   const body = await page.locator('body').innerText();
   if (/AI[- ]augmented|TradingAgents/i.test(body)) throw new Error('found banned text');
 });
-await check('topbar exposes 5 nav anchors + brand', async () => {
+await check('topbar exposes 6 nav anchors + brand', async () => {
   const links = await page.locator('.topbar a').count();
-  if (links !== 6) throw new Error(`expected 6 anchors (brand + 5 tabs), got ${links}`);
+  if (links !== 7) throw new Error(`expected 7 anchors (brand + 6 tabs), got ${links}`);
 });
 await check('home projects strip caps to 3', async () => {
   const n = await page.locator('.projects-grid .proj').count();
@@ -92,8 +92,8 @@ await check('OVERWEIGHT filter narrows the row set', async () => {
   }
 });
 
-// ---- FINANCIALS / PROJECTS landing ----
-for (const slug of ['/financials/', '/projects/']) {
+// ---- POSTS / FINANCIALS / PROJECTS landing ----
+for (const slug of ['/posts/', '/financials/', '/projects/']) {
   console.log(`--- ${slug} ---`);
   const r = await page.goto(`${BASE}${slug}`, { waitUntil: 'networkidle' });
   await check(`${slug} returns 2xx`, async () => {
@@ -101,9 +101,19 @@ for (const slug of ['/financials/', '/projects/']) {
   });
 }
 
+// ---- LEGACY ALIAS REDIRECT ----
+console.log('--- LEGACY ALIAS ---');
+await page.goto(`${BASE}/posts/how-does-helm-work-diagram/`, { waitUntil: 'networkidle' });
+await check('legacy /posts/ alias redirects to /engineering/', async () => {
+  const u = new URL(page.url());
+  if (u.pathname !== '/engineering/how-does-helm-work-diagram/') {
+    throw new Error(`expected /engineering/how-does-helm-work-diagram/, got ${u.pathname}`);
+  }
+});
+
 // ---- MERMAID DIAGRAM POST ----
 console.log('--- MERMAID POST ---');
-await page.goto(`${BASE}/posts/how-does-helm-work-diagram/`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/engineering/how-does-helm-work-diagram/`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800); // mermaid renders async via ESM
 await check('clickable .mermaid-zoomable + caption present', async () => {
   await page.waitForSelector('.mermaid-zoomable', { timeout: 5000 });
@@ -120,7 +130,7 @@ await check('clicking diagram opens lightbox dialog (open=true)', async () => {
 
 // ---- WIDE TABLE POST ----
 console.log('--- WIDE TABLE POST ---');
-const tablePost = '/posts/a-comparative-analysis-of-allegations-and-subsequent-verifications-pertaining-to-quantumscape-corporations-technological-viability/';
+const tablePost = '/engineering/a-comparative-analysis-of-allegations-and-subsequent-verifications-pertaining-to-quantumscape-corporations-technological-viability/';
 await page.goto(`${BASE}${tablePost}`, { waitUntil: 'networkidle' });
 await check('article tables fit viewport (no horizontal page scroll)', async () => {
   const m = await page.evaluate(() => ({
@@ -152,6 +162,7 @@ const mobile = await browser.newPage({ viewport: { width: 393, height: 852 } });
 const mobileChecks = [
   ['/', 'home'],
   ['/engineering/', 'engineering'],
+  ['/posts/', 'posts'],
   ['/research/', 'research'],
   ['/projects/', 'projects'],
   ['/financials/', 'financials'],

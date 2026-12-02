@@ -3,7 +3,7 @@
 
   <div class="page-head">
     <h1>ENGINEERING</h1>
-    {{- $posts := where .Site.RegularPages "Section" "posts" -}}
+    {{- $posts := where .Site.RegularPages "Section" "engineering" -}}
     {{- $projects := where .Site.RegularPages "Section" "projects" -}}
     {{- $combined := union $posts $projects -}}
     {{- $count := len $combined -}}

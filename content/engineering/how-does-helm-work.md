@@ -4,6 +4,7 @@ date: 2025-05-13T07:06:00-04:00
 draft: false
 categories: ["helm", "diagram"]
 tags: ["helm", "kubernetes", "mermaid.js"]
+aliases: ["/posts/how-does-helm-work-diagram/"]
 ---
 
 ```mermaid

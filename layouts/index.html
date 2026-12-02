@@ -17,9 +17,11 @@
     <a class="resume-link" href="/Rohit%20Gudi.pdf">DOWNLOAD RESUME (PDF)</a>
   </p>
 
+  {{- $engineering := where .Site.RegularPages "Section" "engineering" -}}
   {{- $posts := where .Site.RegularPages "Section" "posts" -}}
   {{- $projects := index hugo.Data "projects" -}}
   {{- $research := where .Site.RegularPages "Section" "research" -}}
+  {{- $recentEngineering := first 5 ($engineering.ByDate.Reverse) -}}
   {{- $recentPosts := first 5 ($posts.ByDate.Reverse) -}}
   {{- $recentResearch := first 5 ($research.ByDate.Reverse) -}}
 
@@ -54,10 +56,10 @@
     <div class="split-col">
       <div class="split-head">
         <div class="label">ENGINEERING</div>
-        <div class="count">{{ len $posts }} NOTES</div>
+        <div class="count">{{ len $engineering }} NOTES</div>
       </div>
       <ul class="split-list">
-        {{- range $recentPosts }}
+        {{- range $recentEngineering }}
         <li>
           <time>{{ .Date.Format "2006-01-02" }}</time>
           <div>
@@ -100,11 +102,32 @@
 
   </section>
 
+  {{ if $recentPosts }}
+  <section class="posts-strip">
+    <div class="posts-strip-head">
+      <div class="label">POSTS</div>
+      <div class="posts-strip-meta">{{ len $posts }} UPDATES · <a href="{{ "/posts/" | relURL }}">SEE ALL</a></div>
+    </div>
+    <ul class="split-list">
+      {{- range $recentPosts }}
+      <li>
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+        <div>
+          <span class="title"><a href="{{ .Permalink }}">{{ .Title | truncate 70 }}</a></span>
+          {{ with .Description }}<span class="meta">{{ . }}</span>{{ else }}{{ with .Summary }}<span class="meta">{{ . | truncate 90 | plainify }}</span>{{ end }}{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{ end }}
+
   <div class="bio-block">
     <p>
-      Technical writeups live under <code>/engineering/</code>. Equity
-      research lives under <code>/research/</code>. The research is
-      exploratory and is not investment advice.
+      Technical writeups live under <code>/engineering/</code>. Short
+      updates live under <code>/posts/</code>. Equity research lives
+      under <code>/research/</code>. The research is exploratory and is
+      not investment advice.
     </p>
     <p class="bio-links">
       {{ with site.Params.github_url }}<a href="{{ . }}">github</a> · {{ end }}

@@ -1,8 +1,6 @@
 ---
 title: "Posts"
-date: 2025-05-11
-draft: false
+description: "Short updates, field notes, and links."
 ---
 
-This is the placeholder for the Posts page.
-Blog posts will be listed here.
+Short updates, reading notes, and quick logs between longer engineering writeups.

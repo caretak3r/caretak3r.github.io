@@ -22,8 +22,9 @@
       btn.classList.add('active');
       var want = parseFilterToken(btn.textContent);
       rows.forEach(function (r) {
-        var t = (r.getAttribute('data-type') || '').toUpperCase();
-        r.hidden = !(want === 'ALL' || t === want);
+        var raw = (r.getAttribute('data-type') || '').toUpperCase();
+        var tokens = raw ? raw.split('|') : [];
+        r.hidden = !(want === 'ALL' || tokens.indexOf(want) !== -1);
       });
     });
   });

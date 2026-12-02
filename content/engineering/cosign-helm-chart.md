@@ -4,6 +4,7 @@ date: 2025-05-13T07:06:00-04:00
 draft: false
 categories: ["helm", "supply chain"]
 tags: ["helm", "kubernetes", "cosign", "signature", "supply chain"]
+aliases: ["/posts/signing-helm-charts-with-cosign/"]
 ---
 
 ## What is Cosign?

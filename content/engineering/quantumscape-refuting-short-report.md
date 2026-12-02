@@ -4,6 +4,7 @@ date: 2025-07-22T11:01:00-04:00
 draft: false
 categories: ["stocks", "batteries"]
 tags: ["quantumscape", "qs", "batteries", "short-report"]
+aliases: ["/posts/a-comparative-analysis-of-allegations-and-subsequent-verifications-pertaining-to-quantumscape-corporations-technological-viability/"]
 ---
 
 A lot has happened since that big 2021 report from a short-seller called QuantumScape's technology impossible. So, let's take a look at the claims they made back then and see how they stack up against the facts and progress we've seen from 2022 to mid-2024. The conversation has really shifted from "Can they even do this?" to "Okay, how will they build it at scale?"

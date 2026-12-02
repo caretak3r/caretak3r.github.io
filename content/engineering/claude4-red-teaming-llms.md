@@ -4,6 +4,7 @@ date: 2025-05-22T09:00:00-04:00
 draft: false
 categories: ["AI Safety", "Large Language Models"]
 tags: ["Claude 4", "Anthropic", "Red Teaming", "AI Ethics", "Responsible AI"]
+aliases: ["/posts/inside-claude-4-anthropics-red-teaming-and-the-quest-for-safer-ai/"]
 ---
 
 Anthropic recently released details on their new Claude Opus 4 and Claude Sonnet 4 models in a comprehensive System Card. A significant portion of this document is dedicated to the extensive safety testing and red teaming efforts undertaken before deployment. This post delves into the multifaceted approach Anthropic takes to identify and mitigate potential risks, including scenarios where the models, if prompted maliciously, could be used for harmful or unethical activities.

@@ -2,11 +2,11 @@
 <div class="article-shell">
 
   <div class="article-eyebrow">
-    <span>WRITING · <a href="{{ "/engineering/" | relURL }}">↑ INDEX</a></span>
+    <span>POSTS · <a href="{{ "/posts/" | relURL }}">↑ INDEX</a></span>
     <span>{{ .Date.Format "2006-01-02" }}</span>
   </div>
 
-  {{ with .Params.categories }}
+  {{ with .Params.tags }}
   <div class="article-categories">
     {{ range . }}<span class="cat">{{ . | lower }}</span>{{ end }}
   </div>
@@ -28,12 +28,12 @@
       {{ if .PrevInSection -}}
         <a href="{{ .PrevInSection.Permalink }}">← {{ .PrevInSection.Title | truncate 40 }}</a>
       {{- else -}}<span></span>{{- end }}
-      <a href="{{ "/engineering/" | relURL }}">all engineering</a>
+      <a href="{{ "/posts/" | relURL }}">all posts</a>
       {{ if .NextInSection -}}
         <a href="{{ .NextInSection.Permalink }}">{{ .NextInSection.Title | truncate 40 }} →</a>
       {{- else -}}<span></span>{{- end }}
     </div>
-    <div>WRITING · {{ .Date.Format "2006-01-02" }}{{ with .Params.categories }} · {{ range $i, $c := . }}{{ if $i }} · {{ end }}# {{ $c | upper }}{{ end }}{{ end }}</div>
+    <div>POSTS · {{ .Date.Format "2006-01-02" }}{{ with .Params.tags }} · {{ range $i, $t := . }}{{ if $i }} · {{ end }}# {{ $t | upper }}{{ end }}{{ end }}</div>
   </footer>
 
 </div>

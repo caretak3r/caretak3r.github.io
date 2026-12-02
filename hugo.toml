@@ -2,6 +2,7 @@ baseURL = 'https://silent.engineer/'
 defaultContentLanguage = 'en'
 title = 'rohit gudi · silent.engineer'
 ignoreLogs = ['warning-goldmark-raw-html']
+ignoreFiles = ['\.template$']
 
 # No theme — native layouts under /layouts/
 # theme = ""
@@ -28,6 +29,10 @@ ignoreLogs = ['warning-goldmark-raw-html']
     name   = "ENGINEERING"
     url    = "/engineering/"
     weight = 20
+  [[menu.main]]
+    name   = "POSTS"
+    url    = "/posts/"
+    weight = 22
   [[menu.main]]
     name   = "PROJECTS"
     url    = "/projects/"
@@ -76,11 +81,12 @@ ignoreLogs = ['warning-goldmark-raw-html']
   category = 'categories'
   tag      = 'tags'
 
-# ---- Permalinks (preserve existing /posts/SLUG/ URLs) ----
+# ---- Permalinks ----
 [permalinks]
-  posts    = "/posts/:slug/"
-  projects = "/projects/:slug/"
-  research = "/research/:slug/"
+  engineering = "/engineering/:slug/"
+  posts       = "/posts/:slug/"
+  projects    = "/projects/:slug/"
+  research    = "/research/:slug/"
 
 # ---- Build / output ----
 [outputs]

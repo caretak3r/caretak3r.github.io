@@ -1,0 +1,20 @@
+---
+title: "Post Title"
+date: 2026-12-01T09:00:00-05:00
+draft: false
+tags: ["notes"]
+description: "One-line summary shown in the posts ledger and home strip."
+---
+
+Opening note or link summary in plain Markdown.
+
+## Section heading
+
+Short paragraph or takeaways:
+
+- First point
+- Second point
+
+```bash
+echo "Code fences use the site palette automatically"
+```

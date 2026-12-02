@@ -4,6 +4,7 @@ date: 2025-03-21T07:22:00-04:00
 draft: false
 categories: ["helm", "kubernetes"]
 tags: ["helm", "kubernetes", "pitfalls"]
+aliases: ["/posts/helm-object-ordering/"]
 ---
 
 Sometimes I forget that Helm just manages templates on top of Kubernetes. There are also "pitfalls" I used to run into. 

@@ -4,6 +4,7 @@ date: 2025-06-04T07:24:00-04:00
 draft: false
 categories: ["investments", "finance"]
 tags: ["coffee", "investments", "portfolio", "finance", "stocks", "LazyInvesting"]
+aliases: ["/posts/the-coffee-can-portfolio-because-ignoring-your-investments-is-a-valid-strategy-apparently-in-2025/"]
 ---
 
 Alright, gather 'round folks, let's talk about something ancient. No, not COBOL, though it shares a similar "set it and forget it, hope it doesn't explode" vibe. I'm talking about the "Coffee Can Portfolio."

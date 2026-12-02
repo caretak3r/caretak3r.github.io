@@ -1,13 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url={{ "/engineering/" | absURL }}">
-<link rel="canonical" href="{{ "/engineering/" | absURL }}">
-<title>Redirecting to /engineering/</title>
-</head>
-<body>
-<p>Engineering posts have moved to <a href="{{ "/engineering/" | relURL }}">/engineering/</a>.</p>
-<script>window.location.replace({{ "/engineering/" | absURL | jsonify }});</script>
-</body>
-</html>
+{{ define "main" }}
+<div class="shell">
+
+  <div class="page-head">
+    <h1>POSTS</h1>
+    {{- $posts := .RegularPages.ByDate.Reverse -}}
+    {{- $count := len $posts -}}
+    <div class="index">COUNT {{ printf "%03d" $count }}</div>
+  </div>
+
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+
+  {{ if eq $count 0 }}
+  <div class="empty-ledger">
+    <div class="empty-label">NO POSTS YET</div>
+    <p class="empty-note">Short updates and notes will appear here as they are published.</p>
+  </div>
+  {{ else }}
+  {{- $tagCounts := dict -}}
+  {{- range $posts -}}
+    {{- range .Params.tags -}}
+      {{- $t := lower . -}}
+      {{- $prev := index $tagCounts $t | default 0 -}}
+      {{- $tagCounts = merge $tagCounts (dict $t (add $prev 1)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $sortedTags := slice -}}
+  {{- range $k, $v := $tagCounts -}}
+    {{- $sortedTags = $sortedTags | append $k -}}
+  {{- end -}}
+  {{- $sortedTags = sort $sortedTags -}}
+
+  <div class="filter-row">
+    <button class="active">ALL ({{ $count }})</button>
+    {{- range $sortedTags }}
+    <button>{{ upper . }} ({{ index $tagCounts . }})</button>
+    {{- end }}
+    <span class="sort-label">SORT: DATE ▼</span>
+  </div>
+
+  <table class="ledger">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>DATE</th>
+        <th>TITLE</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $i, $p := $posts -}}
+        {{- $id := printf "%03d" (sub $count $i) -}}
+        {{- $upperTags := slice -}}
+        {{- range $p.Params.tags -}}
+          {{- $upperTags = $upperTags | append (upper .) -}}
+        {{- end -}}
+      <tr data-type="{{ delimit $upperTags "|" }}" data-date="{{ $p.Date.Format "2006-01-02" }}" onclick="window.location='{{ $p.Permalink }}'">
+        <td class="id">{{ $id }}</td>
+        <td class="date">{{ $p.Date.Format "2006-01-02" }}</td>
+        <td class="title">
+          <a href="{{ $p.Permalink }}">{{ $p.Title }}</a>
+          {{- with $p.Description }}<span class="ledger-desc">{{ . }}</span>{{ end -}}
+          {{- with $p.Params.tags }}<span class="ledger-tags">{{ range . }}<span class="ledger-tag">#{{ . | lower }}</span>{{ end }}</span>{{ end -}}
+        </td>
+        <td class="action"><a href="{{ $p.Permalink }}">▶</a></td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  {{ end }}
+
+</div>
+{{ end }}

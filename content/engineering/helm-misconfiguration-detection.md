@@ -4,6 +4,7 @@ date: 2025-03-26T16:45:00-04:00
 draft: false
 categories: ["helm", "kubernetes"]
 tags: ["helm", "kubernetes", "pitfalls", "misconfigurations", "llm"]
+aliases: ["/posts/helm-misconfiguration-detection/"]
 ---
 
 ## Securing Your Kubernetes Deployments: Understanding Helm Misconfigurations and the Power of Scanning

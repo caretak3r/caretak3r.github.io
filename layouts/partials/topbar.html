@@ -1,16 +1,18 @@
 {{- /*
-  Topbar nav — primary view-switcher + brand + theme toggle.
+  Topbar nav: primary view-switcher + brand + theme toggle.
   Active state mapping:
-    HOME         → .IsHome
-    ENGINEERING  → section is "posts" | "engineering"
-    PROJECTS     → section is "projects"
-    RESEARCH     → section is "research"
-    FINANCIALS   → section is "financials"
+    HOME         -> .IsHome
+    ENGINEERING  -> section is "engineering"
+    POSTS        -> section is "posts"
+    PROJECTS     -> section is "projects"
+    RESEARCH     -> section is "research"
+    FINANCIALS   -> section is "financials"
 */ -}}
 {{- $section := .Section -}}
 {{- $isHome := .IsHome -}}
 {{- $activeHome := $isHome -}}
-{{- $activeEngineering := or (eq $section "posts") (eq $section "engineering") -}}
+{{- $activeEngineering := eq $section "engineering" -}}
+{{- $activePosts := eq $section "posts" -}}
 {{- $activeProjects := eq $section "projects" -}}
 {{- $activeResearch := eq $section "research" -}}
 {{- $activeFinancials := eq $section "financials" -}}
@@ -19,6 +21,7 @@
   <a class="brand" href="{{ "/" | relURL }}">{{ site.Params.brand | default "R.GUDI" }}</a>
   <a {{ if $activeHome }}class="active"{{ end }} href="{{ "/" | relURL }}">HOME</a>
   <a {{ if $activeEngineering }}class="active"{{ end }} href="{{ "/engineering/" | relURL }}">ENGINEERING</a>
+  <a {{ if $activePosts }}class="active"{{ end }} href="{{ "/posts/" | relURL }}">POSTS</a>
   <a {{ if $activeProjects }}class="active"{{ end }} href="{{ "/projects/" | relURL }}">PROJECTS</a>
   <a {{ if $activeResearch }}class="active"{{ end }} href="{{ "/research/" | relURL }}">RESEARCH</a>
   <a {{ if $activeFinancials }}class="active"{{ end }} href="{{ "/financials/" | relURL }}">FINANCIALS</a>

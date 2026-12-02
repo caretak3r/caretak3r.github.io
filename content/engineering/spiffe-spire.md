@@ -4,6 +4,7 @@ date: 2025-06-04T07:30:00-04:00
 draft: false
 categories: ["architecture", "identity"]
 tags: ["spire", "spiffe", "turtles", "identity", "microservices", "secrets"]
+aliases: ["/posts/so-you-want-to-solve-the-bottom-turtle-problem-eh/"]
 ---
 
 SPIFFE gives workloads a verifiable identity. SPIRE issues and rotates the credentials. The book "Solving the Bottom Turtle" tackles a problem that's as old as distributed systems themselves: how does Service A really know it's talking to Service B and not some imposter trying to swipe your data?

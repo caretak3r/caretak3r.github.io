@@ -25,15 +25,15 @@ cd tests && npm install && npx playwright install chromium   # once, for smoke t
 | Path | What it holds |
 |---|---|
 | `hugo.toml` | Site config: `baseURL`, author/social `[params]`, permalinks, markup settings, `security.allowContent` (lets raw-HTML research pages build). |
-| `content/posts/` | Engineering notes in Markdown. Served at `/posts/<slug>/` and listed on `/engineering/`. |
-| `content/engineering/_index.md` | Intro text for the `/engineering/` ledger. The page lists `posts` plus any `projects` pages. |
+| `content/engineering/` | Engineering notes in Markdown (`_index.md` + articles). Served at `/engineering/<slug>/` and listed on `/engineering/`. |
+| `content/posts/` | Short updates, field notes, and links in Markdown (`_index.md` + posts). Served at `/posts/<slug>/` and listed on `/posts/`. |
 | `content/research/<ticker>-<date>/index.html` | Generated equity research reports (raw HTML with front matter). Do not edit by hand; see "Research pipeline". |
 | `content/financials/` | Longer financial notes in Markdown. Styled by `body[data-section="financials"]` rules in `style.css`. |
 | `content/projects/_index.md` | Section stub for `/projects/`. Project cards come from `data/projects.yaml`, not from pages. |
 | `content/about.md`, `privacy.md`, `terms.md` | Top-level pages rendered by `layouts/_default/single.html`. |
 | `data/projects.yaml` | The projects index. One entry per card. |
 | `layouts/_default/baseof.html` | Page shell: font preloads, stylesheets, theme bootstrap, topbar, footer, Mermaid loader. |
-| `layouts/index.html` | Home: intro, condensed six-card projects strip, engineering and research split grid. |
+| `layouts/index.html` | Home: intro, condensed six-card projects strip, engineering and research split grid, and recent posts strip (when posts exist). |
 | `layouts/{engineering,posts,projects,research}/` | Section list and single templates. `research/single.html` wraps generated report HTML. |
 | `layouts/partials/proj-stamp.html` | Wax-seal SVG stamp per project, plus the stamp specification. |
 | `layouts/partials/topbar.html` | Top navigation. Hard-coded; see "Gotchas". |
@@ -46,16 +46,17 @@ cd tests && npm install && npx playwright install chromium   # once, for smoke t
 | `static/js/report-nav.js` | Research report progress bar and table of contents. |
 | `static/Rohit Gudi.pdf` | Resume linked from the home page. |
 | `sef-input/` | Committed copies of the source research reports (`SEF_<TICKER>_<DATE>.html`). CI regenerates `content/research/` from these. |
-| `scripts/` | Research pipeline scripts (see below) and their tests. |
+| `scripts/` | Research pipeline scripts (see below), `new-post.sh`, and pipeline tests. |
 | `tests/` | `purity.mjs` (banned phrases) and `smoke.mjs` (behavior, overflow, console errors). See `tests/README.md`. |
-| `archetypes/` | Front-matter templates for `hugo new`. |
+| `archetypes/` | Front-matter templates (`engineering.md`, `posts.md`, `projects.md`) for `hugo new`. |
 | `.github/workflows/` | `hugo.yml` builds and deploys; `pr-checks.yml` runs purity and smoke on pull requests. |
 | `changes.md` | Rohit's punch list of requested site changes. |
 | `.beads/`, `.claude/`, `.codex/`, `.agents/` | Task tracker and agent tool configuration. Do not edit `.beads/` internals. |
 
 ## Where Things Go
 
-- **Engineering note:** `hugo new posts/<slug>.md`. Set `title`, `date`, `description`, `categories`, `tags`, and `draft: false`. Diagrams go in ```mermaid``` fences.
+- **Engineering note:** `hugo new engineering/<slug>.md`. Set `title`, `date`, `description`, `categories`, `tags`, and `draft: false`. Diagrams go in ```mermaid``` fences.
+- **Quick post:** `./scripts/new-post.sh "<Title>" --tags "a,b" --description "..."` (or `make new-post TITLE="..."`, `hugo new posts/<slug>.md`, or copy `content/posts/post.md.template` to `content/posts/<slug>.md`). Writes to `content/posts/` with `draft: false` by default.
 - **Financial note:** add Markdown to `content/financials/` with the same front matter.
 - **Research report:** do not write it by hand. Put the `SEF_*.html` file in `sef-input/` and run the pipeline.
 - **Project:** add an entry to `data/projects.yaml` and a stamp to `layouts/partials/proj-stamp.html`. Follow "Projects" in the design system below.

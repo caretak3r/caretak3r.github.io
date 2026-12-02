@@ -4,6 +4,7 @@ date: 2025-03-20T22:15:00-04:00
 draft: false
 categories: ["Robotics", "Investments"]
 tags: ["robotics", "investments", "2025"]
+aliases: ["/posts/robotic-revolution/"]
 ---
 
 Jensen Huang recently stated that robotics have yet to have their "GPT moment". What does that mean? 
