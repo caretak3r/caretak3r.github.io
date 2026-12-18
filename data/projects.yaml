@@ -25,6 +25,13 @@
   description: A research corpus and textbook on securing frontier model weights against nation-state actors. Maps the evolving attack surface and builds a defensive bill of materials.
   status: active
 
+- slug: agentic-engineering-playbook
+  title: Agentic Engineering Playbook
+  short: AI Agent Playbook
+  url: https://silent.engineer/agentic-engineering-playbook/
+  description: A harness-agnostic playbook for engineers running AI coding agents. Covers session setup, work routing, tool-call limits, verification gates, orchestration, and security.
+  status: active
+
 - slug: helm-hip-0025-e2e
   title: Helm HIP-0025 E2E
   short: HIP-0025 Test Harness
@@ -36,7 +43,8 @@
 - slug: attack-box
   title: AttackBox
   short: AI API Honeypot
-  url: https://github.com/caretak3r/attack-box
+  url: https://silent.engineer/attack-box/
+  repo: https://github.com/caretak3r/attack-box
   description: A defensive honeypot for AI APIs that simulates OpenAI, vLLM, and Ollama endpoints to collect telemetry on LLM and agentic attacks, along with published watch debriefs.
   status: active
 
@@ -114,12 +122,12 @@
   description: A Codex skill that picks the few ideas in a technical article worth drawing and paints each one as a text-free scene.
   status: active
 
-- slug: helm-chart-swarm
-  title: Helm Chart Swarm
-  short: Helm Chart Testing
-  url: https://silent.engineer/helm-chart-swarm/
-  repo: https://github.com/caretak3r/helm-chart-swarm
-  description: A test harness for Helm charts. Assertions run in layers from lint to live traffic, and findings land on a dashboard.
+- slug: helm-testgrid-matrix
+  title: Helm Testgrid Matrix
+  short: Helm Chart Test Matrix
+  url: https://silent.engineer/helm-testgrid-matrix/
+  repo: https://github.com/caretak3r/helm-testgrid-matrix
+  description: A swarm-test framework that validates product Helm charts against customer-shaped cluster scenarios, preinstalled addons, and subchart combinations, reporting results to a dashboard.
   status: active
 
 - slug: cdk-eks
@@ -163,8 +171,23 @@
 - slug: webull-watchlist-scraper
   title: Webull Watchlist Scraper
   short: Watchlist Export
-  url: https://github.com/caretak3r/webull-watchlist-scraper
+  url: https://silent.engineer/webull-watchlist-scraper/
+  repo: https://github.com/caretak3r/webull-watchlist-scraper
   description: A browser-console script that exports every Webull watchlist, plus a static viewer for the result.
+  status: active
+
+- slug: x-ai-development-tips
+  title: X AI Development Tips
+  short: Agent Reference Notes
+  url: https://github.com/caretak3r/x-ai-development-tips
+  description: Curated AI development tips, workflows, and engineering notes extracted from X bookmarks and likes, structured as Markdown files for coding agents to reference.
+  status: active
+
+- slug: pdf-converter-md
+  title: pdf-converter-md
+  short: PDF to Markdown CLI
+  url: https://github.com/caretak3r/pdf-converter-md
+  description: Command-line tools that convert PDFs to Markdown across tiered extractors and repair broken Computer Modern ToUnicode glyph mappings.
   status: active
 
 - slug: other-projects
