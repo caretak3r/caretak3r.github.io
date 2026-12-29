@@ -111,11 +111,15 @@ Do not change the project card layout, the fonts, or the palette without approva
 ### Palette
 
 - Use the tokens in `assets/css/style.css` `:root` and `html[data-theme="dark"]`. Do not add a new color.
-- Surfaces: `--bg` #E8DCC4 (sand), `--surface` #F2E8D0, `--surface-2` #DCD0B8. Ink: `--ink` #3D2E1B, `--muted`, `--dim`, `--line`.
-- One accent: `--accent` #B85825 (burnt sienna). Use it for links, hover, focus, and small highlights.
-- `--success`, `--warn`, and `--danger` are for research ratings only.
-- Never use pure white (`#fff`), black backgrounds, gradients, neon, purple, pastel fills, or rainbow palettes.
-- Every new component must work in light and dark themes. Dark mode is warm brown, not black.
+- The pages are quiet. The saturated color is in the footer paintings only.
+- Day (light theme): `--bg` #F8F5EC (ivory paper, a weak tint), `--surface` #FDFBF6, `--surface-2` #EFEBDF. Ink: `--ink` #091D82 (the blue of the footer sky) for display text, links, and rules; `--text` #2B3461 (slate navy) for running text; `--muted` #4B5279, `--dim` #7A80A0, `--line` #C4C8DB.
+- Night (dark theme): `--bg` #050A38 (dark indigo), `--surface` #0B1250, `--surface-2` #141C66. Ink: `--ink` #E3E5F7 (`--text` has the same value), `--muted` #A9AEDB, `--dim` #7379BD, `--line` #2C3478.
+- One accent: `--accent` #B85825 (burnt orange) in day and #E08D4F in night. Use it for links, hover, focus, and small highlights.
+- `--success`, `--warn`, and `--danger` are for research ratings only: #1F7A4D, #8F6400, and #B4233C in day; #5FD39A, #F5C451, and #F2788C in night.
+- The footer (`.foot`) uses the page tokens: its links are on the page color. Below the links is a painted scene: `static/img/footer/field-day.jpg` in day and `static/img/footer/field-night.jpg` in night. The colors of the paintings are not tokens. Do not use them in CSS.
+- Never use pure white (`#fff`), black backgrounds, gradients, neon, pastel fills, or rainbow palettes.
+- The one allowed fade is the pair of image strips `static/img/footer/blend-day.png` and `static/img/footer/blend-night.png`. They fade the page color into the sky of the footer painting. The strips hold `--bg`: make them again if `--bg` changes. Do not add a second fade.
+- Every new component must work in light and dark themes. Dark mode is dark indigo, not black.
 
 ### Type
 
@@ -132,7 +136,7 @@ Do not change the project card layout, the fonts, or the palette without approva
 - Draw structure with 1px `var(--ink)` borders and `var(--line)` hairlines.
 - No `box-shadow`, `backdrop-filter`, glass effects, radial orbs, dot grids, or bento grids.
 - No colored left stripe (a thick `border-left` in a color). To emphasize a block, use a full 1px border, a `--surface` fill, or top and bottom rules.
-- No `transition`, `animation`, or `@keyframes`. Hover changes state instantly: text goes to `--accent`, or the row inverts to ink on sand.
+- No `transition`, `animation`, or `@keyframes`. Hover changes state instantly: text goes to `--accent`, or the row inverts to an `--ink` fill with `--bg` text.
 - Keep the `:focus-visible` accent outline on every interactive element.
 
 ### Icons and glyphs
@@ -168,7 +172,7 @@ Do not change the project card layout, the fonts, or the palette without approva
 
 ### Diagrams
 
-- `layouts/partials/mermaid-loader.html` sets the Mermaid theme for the whole site: base theme, sand plate, ink lines, and Departure Mono labels. Do not add `%%{init}%%` blocks or custom color `classDef`s to posts.
+- `layouts/partials/mermaid-loader.html` sets the Mermaid theme for the whole site: base theme, pale plate, ink lines, and Departure Mono labels. Do not add `%%{init}%%` blocks or custom color `classDef`s to posts.
 
 ### Privacy and terms
 
