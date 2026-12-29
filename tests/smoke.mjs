@@ -36,9 +36,9 @@ async function check(label, fn) {
 // ---- HOME ----
 console.log('--- HOME ---');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-await check('lede mentions "10-year platform / infrastructure"', async () => {
+await check('lede mentions "10-year platform/infrastructure"', async () => {
   const txt = await page.locator('.lede').textContent();
-  if (!/10-year platform \/ infrastructure/.test(txt)) throw new Error(`got: ${txt}`);
+  if (!/10-year platform\s*\/\s*infrastructure/.test(txt)) throw new Error(`got: ${txt}`);
 });
 await check('resume link present (a.resume-link → /Rohit%20Gudi.pdf)', async () => {
   const href = await page.locator('a.resume-link').getAttribute('href');
@@ -63,7 +63,7 @@ await page.goto(`${BASE}/engineering/`, { waitUntil: 'networkidle' });
 await check('filter buttons hide rows when clicked', async () => {
   await page.waitForSelector('.filter-row button');
   const total = await page.locator('.ledger tbody tr').count();
-  await page.locator('.filter-row button:has-text("PROJECT")').click();
+  await page.locator('.filter-row button:has-text("DIAGRAM")').click();
   await page.waitForTimeout(150);
   const visible = await page.locator('.ledger tbody tr:not([hidden])').count();
   if (visible === 0) throw new Error('filter hid every row');

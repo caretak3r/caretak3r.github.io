@@ -19,11 +19,15 @@
 
 <nav class="topbar">
   <a class="brand" href="{{ "/" | relURL }}">{{ site.Params.brand | default "R.GUDI" }}</a>
+  <div class="tabs">
   <a {{ if $activeHome }}class="active"{{ end }} href="{{ "/" | relURL }}">HOME</a>
   <a {{ if $activeEngineering }}class="active"{{ end }} href="{{ "/engineering/" | relURL }}">ENGINEERING</a>
   <a {{ if $activePosts }}class="active"{{ end }} href="{{ "/posts/" | relURL }}">POSTS</a>
   <a {{ if $activeProjects }}class="active"{{ end }} href="{{ "/projects/" | relURL }}">PROJECTS</a>
   <a {{ if $activeResearch }}class="active"{{ end }} href="{{ "/research/" | relURL }}">RESEARCH</a>
   <a {{ if $activeFinancials }}class="active"{{ end }} href="{{ "/financials/" | relURL }}">FINANCIALS</a>
+  </div>
   <button class="toggle" onclick="(function(){ var d = document.documentElement.dataset; d.theme = (d.theme === 'dark' ? 'light' : 'dark'); try { localStorage.setItem('theme', d.theme); } catch(e){} })()" aria-label="Toggle theme">◐</button>
 </nav>
+{{- /* On a phone the tabs are one row that scrolls sideways: bring the active tab into view. */ -}}
+<script>(function(){ var t = document.querySelector('.topbar .tabs'), a = t.querySelector('.active'); function show(){ if (a) t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; } show(); /* the web font is wider than the fallback */ if (document.fonts) document.fonts.ready.then(show); })()</script>

@@ -22,11 +22,11 @@ Alignment asks: *how do we make the AI want to help us?* Superdefense asks the c
 That's the pitch. Here's the capex.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#F2E8D0','primaryColor':'#F2E8D0','primaryTextColor':'#3D2E1B','primaryBorderColor':'#3D2E1B','lineColor':'#3D2E1B','secondaryColor':'#DCD0B8','tertiaryColor':'#E8DCC4','fontFamily':'Inter, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables':{'background':'#FDFBF6','primaryColor':'#FDFBF6','primaryTextColor':'#091D82','primaryBorderColor':'#091D82','lineColor':'#091D82','secondaryColor':'#EFEBDF','tertiaryColor':'#F8F5EC','fontFamily':'Inter, sans-serif'}}}%%
 flowchart TB
-    classDef layer fill:#B85825,stroke:#3D2E1B,stroke-width:2px,color:#F2E8D0,font-weight:bold
-    classDef vendor fill:#DCD0B8,stroke:#3D2E1B,stroke-width:1.5px,color:#3D2E1B,font-size:11px
-    classDef priv fill:#F2E8D0,stroke:#6B5840,stroke-width:1.5px,stroke-dasharray:5 3,color:#6B5840,font-size:11px
+    classDef layer fill:#B85825,stroke:#091D82,stroke-width:2px,color:#FDFBF6,font-weight:bold
+    classDef vendor fill:#EFEBDF,stroke:#091D82,stroke-width:1.5px,color:#091D82,font-size:11px
+    classDef priv fill:#FDFBF6,stroke:#4B5279,stroke-width:1.5px,stroke-dasharray:5 3,color:#4B5279,font-size:11px
 
     L1["L1 · PERIMETER<br/>airgap · TEEs · TEMPEST · power"]:::layer
     V1("$NVDA · $MRCY · $CW · $VRT · $PLTR"):::vendor
@@ -51,7 +51,7 @@ flowchart TB
     L2 ==> L3
     L3 ==> L4
 
-    linkStyle default stroke:#3D2E1B,stroke-width:1.5px
+    linkStyle default stroke:#091D82,stroke-width:1.5px
 ```
 
 *Solid pendants = public tickers you can buy today. Dashed pendants = private / non-investable. Each layer is independently weak; the aggregate is the trade.*
@@ -124,11 +124,11 @@ This is the layer everyone already buys: the defense complex. Most-priced. Most-
 The four layers above are the *doctrine*. Translated into actual line items somebody has to procure, the BOM looks like this:
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#F2E8D0','primaryColor':'#F2E8D0','primaryTextColor':'#3D2E1B','primaryBorderColor':'#3D2E1B','lineColor':'#3D2E1B','secondaryColor':'#DCD0B8','tertiaryColor':'#E8DCC4','fontFamily':'Inter, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables':{'background':'#FDFBF6','primaryColor':'#FDFBF6','primaryTextColor':'#091D82','primaryBorderColor':'#091D82','lineColor':'#091D82','secondaryColor':'#EFEBDF','tertiaryColor':'#F8F5EC','fontFamily':'Inter, sans-serif'}}}%%
 flowchart LR
-    classDef root fill:#B85825,stroke:#3D2E1B,stroke-width:2px,color:#F2E8D0,font-weight:bold
-    classDef cat fill:#DCD0B8,stroke:#3D2E1B,stroke-width:1.5px,color:#3D2E1B,font-weight:bold
-    classDef leaf fill:#F2E8D0,stroke:#6B5840,stroke-width:1.5px,color:#3D2E1B,font-size:11px
+    classDef root fill:#B85825,stroke:#091D82,stroke-width:2px,color:#FDFBF6,font-weight:bold
+    classDef cat fill:#EFEBDF,stroke:#091D82,stroke-width:1.5px,color:#091D82,font-weight:bold
+    classDef leaf fill:#FDFBF6,stroke:#4B5279,stroke-width:1.5px,color:#091D82,font-size:11px
 
     R["CONTAINED CLUSTER<br/>SCIF + L1-L4 ops"]:::root
     A["Silicon · Compute"]:::cat
@@ -157,7 +157,7 @@ flowchart LR
     D --> D1
     D --> D2
 
-    linkStyle default stroke:#3D2E1B,stroke-width:1.5px
+    linkStyle default stroke:#091D82,stroke-width:1.5px
 ```
 
 Three things fall out of this map. **One**, the silicon and envelope branches are the most physically constrained: they have the fewest substitutes and the longest qualification cycles. **Two**, the cleared-operations branch is the only one where capital can't accelerate the headcount (TS/SCI clearances are years, not dollars). **Three**, the network / firewall branch is the most consolidated already: the public exposures are platform vendors who'll capture the spend whether the doctrine ships or doesn't.
@@ -194,12 +194,12 @@ The first half of this piece was the BOM. Here's the puncture on my own piece. R
 Joint = 0.030 × a 0.75 historian multiplier (mandate-driven security cycles dilute to incumbents, see Y2K, SOX, GDPR) ≈ **2.2%**.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#F2E8D0','primaryColor':'#F2E8D0','primaryTextColor':'#3D2E1B','primaryBorderColor':'#3D2E1B','lineColor':'#3D2E1B','secondaryColor':'#DCD0B8','tertiaryColor':'#E8DCC4','fontFamily':'Inter, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables':{'background':'#FDFBF6','primaryColor':'#FDFBF6','primaryTextColor':'#091D82','primaryBorderColor':'#091D82','lineColor':'#091D82','secondaryColor':'#EFEBDF','tertiaryColor':'#F8F5EC','fontFamily':'Inter, sans-serif'}}}%%
 flowchart LR
-    classDef link fill:#DCD0B8,stroke:#3D2E1B,stroke-width:1.5px,color:#3D2E1B,font-weight:bold
-    classDef cap fill:#B85825,stroke:#3D2E1B,stroke-width:2.5px,color:#F2E8D0,font-weight:bold
-    classDef joint fill:#F2E8D0,stroke:#3D2E1B,stroke-width:2px,color:#3D2E1B,font-weight:bold
-    classDef final fill:#B85825,stroke:#3D2E1B,stroke-width:3px,color:#F2E8D0,font-weight:bold
+    classDef link fill:#EFEBDF,stroke:#091D82,stroke-width:1.5px,color:#091D82,font-weight:bold
+    classDef cap fill:#B85825,stroke:#091D82,stroke-width:2.5px,color:#FDFBF6,font-weight:bold
+    classDef joint fill:#FDFBF6,stroke:#091D82,stroke-width:2px,color:#091D82,font-weight:bold
+    classDef final fill:#B85825,stroke:#091D82,stroke-width:3px,color:#FDFBF6,font-weight:bold
 
     L1["L1 · Compute scales<br/>P=0.82"]:::link
     L2["L2 · Containment belief<br/>P=0.66"]:::link
@@ -213,7 +213,7 @@ flowchart LR
     L1 --> L2 --> L3 --> L4 --> L5 --> J
     J --> H --> R
 
-    linkStyle default stroke:#3D2E1B,stroke-width:1.5px
+    linkStyle default stroke:#091D82,stroke-width:1.5px
 ```
 
 *Read left-to-right. Every link is a multiplicative gate. L3 caps the chain at 22%, and the historian multiplier cuts the survivor pool again to arrive at the final 2.2%.*

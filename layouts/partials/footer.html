@@ -1,10 +1,61 @@
-<footer class="foot" style="max-width: 1180px; margin: 0 auto; padding: 24px 32px 56px;">
-  <span>© {{ site.Params.author | default "Rohit Gudi" }} {{ now.Year }}</span>
-  <span>BUILT WITH HUGO</span>
-  {{ with site.Params.github_url }}<a href="{{ . }}">GH</a>{{ end }}
-  {{ with site.Params.linkedin_url }}<a href="{{ . }}">LI</a>{{ end }}
-  {{ with site.Params.x_url }}<a href="{{ . }}">X</a>{{ end }}
-  <a href="{{ "/privacy/" | relURL }}">PRIVACY</a>
-  <a href="{{ "/terms/" | relURL }}">TERMS</a>
-  <a href="{{ "/index.xml" | relURL }}">RSS</a>
+{{- $writing := first 4 (where site.RegularPages "Section" "in" (slice "engineering" "posts" "financials")).ByDate.Reverse -}}
+{{- $research := first 4 (where site.RegularPages "Section" "research").ByDate.Reverse -}}
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-mark" href="{{ "/" | relURL }}">{{ site.Params.brand | default "R.GUDI" }}</a>
+        <p>Platform and infrastructure engineer. Technical notes on infrastructure and software, and sometimes equity research.</p>
+        <div class="foot-social">
+          {{ with site.Params.github_url }}<a href="{{ . }}">GH</a>{{ end }}
+          {{ with site.Params.linkedin_url }}<a href="{{ . }}">LI</a>{{ end }}
+          {{ with site.Params.x_url }}<a href="{{ . }}">X</a>{{ end }}
+          {{ with site.Params.email_url }}<a href="{{ . }}">MAIL</a>{{ end }}
+          <a href="{{ "/index.xml" | relURL }}">RSS</a>
+        </div>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <div class="foot-h">Site</div>
+          <ul>
+            <li><a href="{{ "/engineering/" | relURL }}">Engineering</a></li>
+            <li><a href="{{ "/posts/" | relURL }}">Posts</a></li>
+            <li><a href="{{ "/projects/" | relURL }}">Projects</a></li>
+            <li><a href="{{ "/research/" | relURL }}">Research</a></li>
+            <li><a href="{{ "/financials/" | relURL }}">Financials</a></li>
+          </ul>
+        </div>
+        <div class="foot-titles">
+          <div class="foot-h">Latest notes</div>
+          <ul>
+            {{- range $writing }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+        <div class="foot-titles">
+          <div class="foot-h">Latest research</div>
+          <ul>
+            {{- range $research }}
+            <li><a href="{{ .RelPermalink }}"><span class="foot-tk">{{ .Params.ticker }}</span> {{ .Params.company }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+        <div>
+          <div class="foot-h">Fine print</div>
+          <ul>
+            <li><a href="{{ "/about/" | relURL }}">About</a></li>
+            <li><a href="/Rohit%20Gudi.pdf">Resume (PDF)</a></li>
+            <li><a href="{{ "/privacy/" | relURL }}">Privacy</a></li>
+            <li><a href="{{ "/terms/" | relURL }}">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bar">
+      <span>© {{ site.Params.author | default "Rohit Gudi" }} {{ now.Year }}</span>
+      <span>BUILT WITH HUGO</span>
+    </div>
+  </div>
+  <div class="foot-scene" aria-hidden="true"></div>
 </footer>
