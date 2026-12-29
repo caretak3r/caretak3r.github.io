@@ -195,7 +195,7 @@ hugo server -D --port 1313 --bind 127.0.0.1 --disableFastRender
 (cd tests && BASE_URL=http://127.0.0.1:1313 npm run smoke)
 ```
 
-- Known smoke failures that also occur on `main` (tracked in bead `caretak3r_github_io-tvt`): the home lede text check, the engineering filter, and the mobile `/research/` overflow. A local run also reports the missing `/favicon.ico` (404). These are not regressions. Do not add new failures.
+- Every smoke check must pass. A local run with installed Chrome (`channel: 'chrome'`) also reports the missing `/favicon.ico` (404). That one failure is known and is not a regression. Do not add new failures.
 - Take screenshots at 1440px and 393px wide, in light and dark themes. Confirm that the page does not scroll horizontally.
 
 ## Task Tracking (beads)
