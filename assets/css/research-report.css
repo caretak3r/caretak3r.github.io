@@ -15,7 +15,7 @@
   font-family: var(--font-serif);
   font-size: 15.5px;
   line-height: 1.7;
-  color: var(--ink);
+  color: var(--text);
   max-width: 1280px;
   margin: 0 auto;
   padding: 28px 28px 64px;
@@ -110,11 +110,11 @@
   text-transform: uppercase;
   border: 1px solid currentColor;
 }
-.report-shell .rating-badge.buy        { color: var(--success); background: rgba(90, 123, 31, 0.18); }
-.report-shell .rating-badge.overweight { color: var(--success); background: rgba(90, 123, 31, 0.12); }
-.report-shell .rating-badge.hold       { color: var(--warn);    background: rgba(184, 134, 43, 0.12); }
-.report-shell .rating-badge.underweight{ color: var(--danger);  background: rgba(160, 58, 42, 0.12); }
-.report-shell .rating-badge.sell       { color: var(--danger);  background: rgba(160, 58, 42, 0.18); }
+.report-shell .rating-badge.buy        { color: var(--success); background: rgba(31, 122, 77, 0.18); }
+.report-shell .rating-badge.overweight { color: var(--success); background: rgba(31, 122, 77, 0.12); }
+.report-shell .rating-badge.hold       { color: var(--warn);    background: rgba(143, 100, 0, 0.12); }
+.report-shell .rating-badge.underweight{ color: var(--danger);  background: rgba(180, 35, 60, 0.12); }
+.report-shell .rating-badge.sell       { color: var(--danger);  background: rgba(180, 35, 60, 0.18); }
 
 /* ---- Lede ---- */
 .report-shell .lede {
@@ -122,7 +122,7 @@
   font-size: 17px;
   line-height: 1.7;
   margin: 22px 0 28px;
-  color: var(--ink);
+  color: var(--text);
 }
 .report-shell .lede p { margin: 0 0 8px; }
 .report-shell .lede strong { color: var(--ink); }
@@ -196,7 +196,7 @@
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--text);
 }
 .report-shell .decision-box .thesis {
   font-family: var(--font-serif);
@@ -248,7 +248,7 @@
   font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1.75;
-  color: var(--ink);
+  color: var(--text);
 }
 .report-shell .report-content h3,
 .report-shell .content h3 {
@@ -377,9 +377,9 @@
   font-weight: 600;
   letter-spacing: 0.02em;
 }
-.report-shell .ti-signal.ti-bullish { color: var(--success); background: rgba(90, 123, 31, 0.10); }
-.report-shell .ti-signal.ti-bearish { color: var(--danger);  background: rgba(160, 58, 42, 0.10); }
-.report-shell .ti-signal.ti-warning { color: var(--warn);    background: rgba(184, 134, 43, 0.10); }
+.report-shell .ti-signal.ti-bullish { color: var(--success); background: rgba(31, 122, 77, 0.10); }
+.report-shell .ti-signal.ti-bearish { color: var(--danger);  background: rgba(180, 35, 60, 0.10); }
+.report-shell .ti-signal.ti-warning { color: var(--warn);    background: rgba(143, 100, 0, 0.10); }
 .report-shell .ti-signal.ti-neutral { color: var(--muted); }
 
 /* ---- Indicator Snapshot card (Editor's Cut Technical Read) ---- */
@@ -460,7 +460,7 @@
   font-family: var(--font-serif);
   font-size: 14px;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--text);
   margin: 16px 0 0 0;
   padding-top: 14px;
   border-top: 1px dashed var(--line);
@@ -575,7 +575,7 @@
   font-family: var(--font-serif);
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--text);
   margin-bottom: 14px;
 }
 .report-shell .quant-interp {
@@ -690,9 +690,9 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.report-shell .bm-status.pass     { color: var(--success); background: rgba(90, 123, 31, 0.10); border: 1px solid rgba(90, 123, 31, 0.25); }
-.report-shell .bm-status.marginal { color: var(--warn);    background: rgba(184, 134, 43, 0.10); border: 1px solid rgba(184, 134, 43, 0.25); }
-.report-shell .bm-status.fail     { color: var(--danger);  background: rgba(160, 58, 42, 0.10); border: 1px solid rgba(160, 58, 42, 0.25); }
+.report-shell .bm-status.pass     { color: var(--success); background: rgba(31, 122, 77, 0.10); border: 1px solid rgba(31, 122, 77, 0.25); }
+.report-shell .bm-status.marginal { color: var(--warn);    background: rgba(143, 100, 0, 0.10); border: 1px solid rgba(143, 100, 0, 0.25); }
+.report-shell .bm-status.fail     { color: var(--danger);  background: rgba(180, 35, 60, 0.10); border: 1px solid rgba(180, 35, 60, 0.25); }
 
 /* Channel checks */
 .report-shell .channel-checks {
@@ -733,9 +733,9 @@
   border-radius: 2px;
   white-space: nowrap;
 }
-.report-shell .channel-row.pass     .channel-status { color: var(--success); background: rgba(90, 123, 31, 0.10); }
-.report-shell .channel-row.marginal .channel-status { color: var(--warn);    background: rgba(184, 134, 43, 0.10); }
-.report-shell .channel-row.fail     .channel-status { color: var(--danger);  background: rgba(160, 58, 42, 0.10); }
+.report-shell .channel-row.pass     .channel-status { color: var(--success); background: rgba(31, 122, 77, 0.10); }
+.report-shell .channel-row.marginal .channel-status { color: var(--warn);    background: rgba(143, 100, 0, 0.10); }
+.report-shell .channel-row.fail     .channel-status { color: var(--danger);  background: rgba(180, 35, 60, 0.10); }
 
 /* Notable wins */
 .report-shell .notable-wins {
@@ -868,6 +868,8 @@
 .report-shell svg [stroke="#f5ecd9"]{ stroke: var(--surface); }
 .report-shell svg [fill="#faf6ef"]  { fill: var(--bg); }
 .report-shell svg [stroke="#faf6ef"]{ stroke: var(--bg); }
+.report-shell svg [fill="#a89878"]  { fill: var(--dim); }
+.report-shell svg [stroke="#a89878"]{ stroke: var(--dim); }
 .report-shell .signal-spark svg [fill="#faf6ef"] { fill: transparent; }
 
 /* SVG text: chart labels render in the site's mono display face.
@@ -1012,7 +1014,7 @@
   border-left: none;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--line);
-  color: var(--ink);
+  color: var(--text);
   text-align: left;
   letter-spacing: 0.005em;
 }
@@ -1173,23 +1175,23 @@
    semantic backgrounds using the dark-mode token RGBs and a
    slightly higher alpha so badges stay legible after toggle.
    ============================================================ */
-html[data-theme="dark"] .report-shell .rating-badge.buy        { background: rgba(149, 192, 64, 0.22); }
-html[data-theme="dark"] .report-shell .rating-badge.overweight { background: rgba(149, 192, 64, 0.16); }
-html[data-theme="dark"] .report-shell .rating-badge.hold       { background: rgba(232, 179, 57, 0.16); }
-html[data-theme="dark"] .report-shell .rating-badge.underweight{ background: rgba(224, 112, 96, 0.16); }
-html[data-theme="dark"] .report-shell .rating-badge.sell       { background: rgba(224, 112, 96, 0.22); }
+html[data-theme="dark"] .report-shell .rating-badge.buy        { background: rgba(95, 211, 154, 0.22); }
+html[data-theme="dark"] .report-shell .rating-badge.overweight { background: rgba(95, 211, 154, 0.16); }
+html[data-theme="dark"] .report-shell .rating-badge.hold       { background: rgba(245, 196, 81, 0.16); }
+html[data-theme="dark"] .report-shell .rating-badge.underweight{ background: rgba(242, 120, 140, 0.16); }
+html[data-theme="dark"] .report-shell .rating-badge.sell       { background: rgba(242, 120, 140, 0.22); }
 
-html[data-theme="dark"] .report-shell .ti-signal.ti-bullish    { background: rgba(149, 192, 64, 0.16); }
-html[data-theme="dark"] .report-shell .ti-signal.ti-bearish    { background: rgba(224, 112, 96, 0.16); }
-html[data-theme="dark"] .report-shell .ti-signal.ti-warning    { background: rgba(232, 179, 57, 0.16); }
+html[data-theme="dark"] .report-shell .ti-signal.ti-bullish    { background: rgba(95, 211, 154, 0.16); }
+html[data-theme="dark"] .report-shell .ti-signal.ti-bearish    { background: rgba(242, 120, 140, 0.16); }
+html[data-theme="dark"] .report-shell .ti-signal.ti-warning    { background: rgba(245, 196, 81, 0.16); }
 
-html[data-theme="dark"] .report-shell .bm-status.pass     { background: rgba(149, 192, 64, 0.14); border-color: rgba(149, 192, 64, 0.32); }
-html[data-theme="dark"] .report-shell .bm-status.marginal { background: rgba(232, 179, 57, 0.14); border-color: rgba(232, 179, 57, 0.32); }
-html[data-theme="dark"] .report-shell .bm-status.fail     { background: rgba(224, 112, 96, 0.14); border-color: rgba(224, 112, 96, 0.32); }
+html[data-theme="dark"] .report-shell .bm-status.pass     { background: rgba(95, 211, 154, 0.14); border-color: rgba(95, 211, 154, 0.32); }
+html[data-theme="dark"] .report-shell .bm-status.marginal { background: rgba(245, 196, 81, 0.14); border-color: rgba(245, 196, 81, 0.32); }
+html[data-theme="dark"] .report-shell .bm-status.fail     { background: rgba(242, 120, 140, 0.14); border-color: rgba(242, 120, 140, 0.32); }
 
-html[data-theme="dark"] .report-shell .channel-row.pass     .channel-status { background: rgba(149, 192, 64, 0.14); }
-html[data-theme="dark"] .report-shell .channel-row.marginal .channel-status { background: rgba(232, 179, 57, 0.14); }
-html[data-theme="dark"] .report-shell .channel-row.fail     .channel-status { background: rgba(224, 112, 96, 0.14); }
+html[data-theme="dark"] .report-shell .channel-row.pass     .channel-status { background: rgba(95, 211, 154, 0.14); }
+html[data-theme="dark"] .report-shell .channel-row.marginal .channel-status { background: rgba(245, 196, 81, 0.14); }
+html[data-theme="dark"] .report-shell .channel-row.fail     .channel-status { background: rgba(242, 120, 140, 0.14); }
 
 html[data-theme="dark"] .report-shell .signal-tile { background: var(--surface-2); }
 
@@ -1220,6 +1222,11 @@ html[data-theme="dark"] .report-shell .signal-tile { background: var(--surface-2
 .report-shell h2.section,
 .report-shell .decision-box > h2 {
   scroll-margin-top: 72px;
+}
+/* On a phone the pinned topbar is two rows (89px). */
+@media (max-width: 800px) {
+  .report-shell h2.section,
+  .report-shell .decision-box > h2 { scroll-margin-top: 106px; }
 }
 
 /* TOC rail — only renders on viewports wide enough to fit it

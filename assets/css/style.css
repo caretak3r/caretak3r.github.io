@@ -42,22 +42,23 @@
   size-adjust: 112%;
 }
 
-/* ---- Warm tan / suntan / beige palette ---- */
+/* ---- Day and night palette. Quiet pages; the color is in the footer paintings. ---- */
 :root {
-  /* Light mode (default) — warm sand on coffee brown */
-  --bg:        #E8DCC4;   /* warm sand */
-  --surface:   #F2E8D0;   /* lighter cream */
-  --surface-2: #DCD0B8;   /* darker emphasis */
-  --ink:       #3D2E1B;   /* deep coffee brown */
-  --rule:      #3D2E1B;
-  --muted:     #6B5840;   /* olive brown */
-  --dim:       #9A8568;   /* light tan secondary */
-  --line:      #C9B690;   /* subtle hairlines */
-  --accent:    #B85825;   /* burnt sienna */
+  /* Light mode (default), day: ivory paper, ink in the blue of the footer sky */
+  --bg:        #F8F5EC;   /* paper, a weak ivory tint */
+  --surface:   #FDFBF6;   /* lighter */
+  --surface-2: #EFEBDF;   /* darker emphasis */
+  --ink:       #091D82;   /* footer-sky blue: display text, links, rules */
+  --rule:      #091D82;
+  --text:      #2B3461;   /* slate navy: running text */
+  --muted:     #4B5279;   /* slate */
+  --dim:       #7A80A0;   /* gray secondary */
+  --line:      #C4C8DB;   /* subtle hairlines */
+  --accent:    #B85825;   /* burnt orange */
   --accent-bg: rgba(184, 88, 37, 0.08);
-  --success:   #5A7B1F;   /* sage olive — overweight */
-  --warn:      #B8862B;   /* amber — hold */
-  --danger:    #A03A2A;   /* terracotta — underweight */
+  --success:   #1F7A4D;   /* green, overweight */
+  --warn:      #8F6400;   /* amber, hold */
+  --danger:    #B4233C;   /* crimson, underweight */
 
   --font-display: 'Departure Mono', 'JetBrains Mono', 'SF Mono', monospace;
   --font-body:    'EB Garamond Text', 'EB Garamond', Georgia, serif;
@@ -74,29 +75,30 @@
   --s-7: 48px;
   --s-8: 64px;
 
-  /* Code surface — theme-stable. Chroma palette is tuned for a dark
-     code background, so we hold these constant in both light + dark
-     site themes (avoids the dark-mode inversion that turned --ink
-     into the same color as the chroma fg). */
-  --code-bg: #25201A;
-  --code-fg: #E8DCC4;
+  /* Code surface: dark in both themes. The Chroma palette is tuned for a
+     dark code background, so the foreground stays constant (this avoids
+     the dark-mode inversion that turned --ink into the chroma fg color). */
+  --code-bg: #0B1250;
+  --code-fg: #E3E5F7;
 }
 
-/* Dark mode — toggle adds [data-theme="dark"] to <html> */
+/* Dark mode, night: dark indigo page, pale ink, orange accent. The toggle adds [data-theme="dark"] to <html>. */
 html[data-theme="dark"] {
-  --bg:        #1A1410;
-  --surface:   #25201A;
-  --surface-2: #312A22;
-  --ink:       #E8DCC4;
-  --rule:      #E8DCC4;
-  --muted:     #B8A582;
-  --dim:       #6B5840;
-  --line:      #4A3E30;
+  --bg:        #050A38;
+  --surface:   #0B1250;
+  --surface-2: #141C66;
+  --ink:       #E3E5F7;
+  --rule:      #E3E5F7;
+  --text:      #E3E5F7;
+  --muted:     #A9AEDB;
+  --dim:       #7379BD;
+  --line:      #2C3478;
+  --code-bg:   #02062F;
   --accent:    #E08D4F;
   --accent-bg: rgba(224, 141, 79, 0.12);
-  --success:   #95C040;
-  --warn:      #E8B339;
-  --danger:    #E07060;
+  --success:   #5FD39A;
+  --warn:      #F5C451;
+  --danger:    #F2788C;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -112,6 +114,7 @@ body {
   font-variant-numeric: lining-nums tabular-nums;
   font-synthesis: none;
   min-height: 100vh;
+  overflow-wrap: break-word;
 }
 
 a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -168,10 +171,13 @@ textarea:focus-visible,
   border-right: none;
   cursor: pointer;
   background: var(--bg);
+  color: var(--ink);
   border: none;
   font-size: 16px;
 }
 .topbar .toggle:hover { background: var(--ink); color: var(--bg); }
+/* The six tabs sit in a wrapper. On wide screens it has no box, so the tabs are grid cells. */
+.topbar .tabs { display: contents; }
 @media (max-width: 1080px) {
   .topbar {
     grid-template-columns: 1.1fr repeat(6, 1fr) 48px;
@@ -187,6 +193,7 @@ textarea:focus-visible,
     display: flex;
     flex-wrap: wrap;
   }
+  .topbar a, .topbar .toggle { min-height: 44px; }
   .topbar .brand {
     order: 1;
     flex: 1 1 calc(100% - 50px);
@@ -200,22 +207,24 @@ textarea:focus-visible,
     border-bottom: 1px solid var(--ink);
     border-right: none;
   }
-  .topbar a:not(.brand) {
+  /* One row of tabs that scrolls sideways, so the pinned bar is two rows (89px). */
+  .topbar .tabs {
     order: 3;
-    flex: 1 0 33.333%;
-    border-bottom: 1px solid var(--line);
-    padding: 11px 8px;
+    display: flex;
+    flex: 0 0 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar .tabs::-webkit-scrollbar { display: none; }
+  .topbar .tabs a {
+    flex: 1 0 auto;
+    padding: 11px 14px;
     font-size: 10px;
     letter-spacing: 0.10em;
     justify-content: center;
   }
-  .topbar a:nth-child(4),
-  .topbar a:nth-child(7) {
-    border-right: none;
-  }
-  .topbar a:nth-child(n+5) {
-    border-bottom: none;
-  }
+  .topbar .tabs a:last-child { border-right: none; }
 }
 
 /* ---- Page shell ---- */
@@ -248,12 +257,13 @@ textarea:focus-visible,
 .lede {
   max-width: 70ch;
   margin-bottom: 32px;
-  color: var(--ink);
+  color: var(--text);
   font-size: 15px;
   line-height: 1.65;
 }
 .lede em { font-family: var(--font-serif); font-style: italic; font-size: 16.5px; }
 .lede a { color: var(--accent); }
+.lede h1 { color: var(--ink); }
 
 .lede-meta {
   margin: -16px 0 32px;
@@ -474,6 +484,7 @@ textarea:focus-visible,
   color: var(--accent);
   margin-top: var(--s-1);
 }
+.proj-card .proj-link > * { min-width: 0; }
 .proj-card .proj-repo {
   position: relative;
   z-index: 1;
@@ -486,8 +497,8 @@ textarea:focus-visible,
   border-bottom-color: var(--accent);
 }
 @media (max-width: 720px) {
-  .proj-strip { grid-template-columns: 1fr; }
-  .proj-card { grid-template-columns: 64px 1fr; gap: var(--s-3); }
+  .proj-strip { grid-template-columns: minmax(0, 1fr); }
+  .proj-card { grid-template-columns: 64px minmax(0, 1fr); gap: var(--s-3); }
   .proj-card .proj-stamp { width: 64px; height: 64px; }
 }
 
@@ -577,7 +588,7 @@ textarea:focus-visible,
   font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--text);
   max-width: 75ch;
 }
 .bio-block p { margin-bottom: 12px; }
@@ -760,6 +771,17 @@ html[data-theme="dark"] .report-shell th {
   .filter-row .sort-label { width: 100%; margin-left: 0; }
   .shell { padding: 32px 18px 64px; }
 }
+/* Phone ledger: each row stacks. Date, type or ticker and rating on one line, then the title or thesis. */
+@media (max-width: 720px) {
+  .page-head { flex-wrap: wrap; gap: 6px 16px; }
+  .filter-row button { min-height: 40px; }
+  .ledger, .ledger tbody { display: block; }
+  .ledger thead, .ledger td.id, .ledger td.action { display: none; }
+  .ledger tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .ledger tbody tr[hidden] { display: none; }
+  .ledger td, .ledger td[class] { padding: 0; border: 0; min-width: 0; }
+  .ledger td.title, .ledger td:not([class]) { flex: 0 0 100%; }
+}
 
 /* ---- Mermaid diagram lightbox + caption ---- */
 .mermaid-zoomable { cursor: zoom-in; }
@@ -852,23 +874,86 @@ html[data-theme="dark"] .report-shell th {
   text-transform: uppercase;
 }
 
-/* ---- Footer ---- */
+/* ---- Footer: links on the page color, then a painted scene. Day in light theme, night in dark theme. ----
+   The links use the page tokens. The scene block holds the painting: the lower 840 rows
+   of a 1536x1024 picture, 256 rows of sky and then the field. A strip image on top of it
+   (blend-day.png, blend-night.png) fades the page color into that sky, so the painting
+   has no top edge. The strips are the one fade on the site. They hold --bg: make them
+   again if --bg changes. */
 .foot {
   margin-top: 80px;
-  padding-top: 24px;
   border-top: 1px solid var(--ink);
   font-family: var(--font-display);
-  font-size: 10.5px;
-  letter-spacing: 0.10em;
   color: var(--muted);
-  text-transform: uppercase;
+}
+.foot a { color: var(--ink); text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.foot-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 56px;
+  padding: 52px 0 48px;
+}
+.foot .foot-mark { font-size: 22px; letter-spacing: 0.14em; color: var(--ink); }
+.foot-brand p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 14px 0 22px;
+  max-width: 30ch;
+}
+.foot-social { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot-social a { border: 1px solid var(--line); padding: 7px 10px; font-size: 10.5px; letter-spacing: 0.12em; }
+.foot-social a:hover { border-color: var(--accent); }
+.foot-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.8fr);
+  gap: 32px;
+}
+.foot-h { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.foot-cols a { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot-titles a {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  /* Long note titles stay to two lines so the columns keep one height. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.foot-tk { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.08em; color: var(--ink); margin-right: 4px; }
+.foot-bar {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 24px;
+  font-size: 10.5px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
 }
-.foot a { color: var(--muted); text-decoration: none; }
-.foot a:hover { color: var(--accent); }
+.foot-scene {
+  height: calc(100vw * 840 / 1536);
+  background:
+    url('/img/footer/blend-day.png') 0 0 / 100% 30.5% no-repeat,
+    url('/img/footer/field-day.jpg') 50% 100% / auto 100% no-repeat;
+}
+html[data-theme="dark"] .foot-scene { background-image: url('/img/footer/blend-night.png'), url('/img/footer/field-night.jpg'); }
+@media (max-width: 960px) {
+  .foot-main { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 0 36px; }
+}
+@media (max-width: 720px) {
+  .foot-scene { height: 115vw; background-position-x: 26%; }
+  .foot-in { padding: 0 20px; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+}
 
 /* ---- Single report ---- */
 .report-shell { max-width: 980px; margin: 0 auto; padding: 56px 32px 96px; }
@@ -1157,7 +1242,7 @@ html[data-theme="dark"] .report-shell th {
 .article-content {
   font-size: 16.5px;
   line-height: 1.7;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .article-content p { margin-bottom: 18px; }
@@ -1393,27 +1478,27 @@ html[data-theme="dark"] .report-shell th {
 .chroma .s, .chroma .s1, .chroma .s2,
 .chroma .sb, .chroma .sc, .chroma .se,
 .chroma .sa, .chroma .ss, .chroma .sx,
-.chroma .sr, .chroma .sh                       { color: #95C040; }
+.chroma .sr, .chroma .sh                       { color: #5FD39A; }
 .chroma .m, .chroma .mi, .chroma .mf,
 .chroma .mh, .chroma .mo, .chroma .il,
-.chroma .mb                                    { color: #E8B339; }
+.chroma .mb                                    { color: #F5C451; }
 .chroma .c, .chroma .c1, .chroma .cm,
 .chroma .cs, .chroma .cp, .chroma .ch,
-.chroma .cpf                                   { color: #B8A582; font-style: italic; }
+.chroma .cpf                                   { color: #A9AEDB; font-style: italic; }
 .chroma .nf, .chroma .nx                       { color: #E08D4F; }
 .chroma .nb, .chroma .nv, .chroma .vc,
-.chroma .vg, .chroma .vi                       { color: #E8DCC4; }
-.chroma .nt, .chroma .na                       { color: #E8B339; }
+.chroma .vg, .chroma .vi                       { color: #E3E5F7; }
+.chroma .nt, .chroma .na                       { color: #F5C451; }
 .chroma .nc, .chroma .nn                       { color: #E08D4F; font-weight: 500; }
-.chroma .l, .chroma .ld, .chroma .lit          { color: #95C040; }
-.chroma .o, .chroma .p                         { color: #E8DCC4; opacity: 0.75; }
+.chroma .l, .chroma .ld, .chroma .lit          { color: #5FD39A; }
+.chroma .o, .chroma .p                         { color: #E3E5F7; opacity: 0.75; }
 .chroma .gh, .chroma .gu, .chroma .gs          { color: #E08D4F; font-weight: 600; }
 .chroma .ge                                    { font-style: italic; }
-.chroma .gd                                    { color: #E07060; }
-.chroma .gi                                    { color: #95C040; }
-.chroma .err                                   { color: #E07060; border-bottom: 1px dotted #E07060; }
-.chroma .lnt                                   { color: #6B5840; opacity: 0.5; user-select: none; }
-.chroma .hl                                    { background: rgba(232, 220, 196, 0.06); display: inline-block; width: 100%; }
+.chroma .gd                                    { color: #F2788C; }
+.chroma .gi                                    { color: #5FD39A; }
+.chroma .err                                   { color: #F2788C; border-bottom: 1px dotted #F2788C; }
+.chroma .lnt                                   { color: #7379BD; opacity: 0.5; user-select: none; }
+.chroma .hl                                    { background: rgba(227, 229, 247, 0.06); display: inline-block; width: 100%; }
 
 .article-content .highlight pre,
 .article-content pre.chroma {
@@ -1497,7 +1582,7 @@ html[data-theme="dark"] .report-shell th {
    editorial typography · sunset ticker chips · light diagram cards
    ============================================================ */
 
-/* ---- Section title emphasis: numbered counter + sienna underline ---- */
+/* ---- Section title emphasis: numbered counter + accent underline ---- */
 body[data-section="financials"] .article-content {
   counter-reset: sef-section;
 }
@@ -1509,7 +1594,7 @@ body[data-section="financials"] .article-content h2 {
   padding-top: 4px;
   border-bottom: 2px solid #B85825;
   letter-spacing: 0.08em;
-  color: #3D2E1B;
+  color: var(--ink);
   clear: both;
 }
 body[data-section="financials"] .article-content h2::before {
@@ -1525,23 +1610,18 @@ body[data-section="financials"] .article-content h2::before {
 }
 body[data-section="financials"] .article-content h3 {
   font-size: 14px;
-  color: #6B5840;
+  color: var(--muted);
   margin-top: 36px;
   margin-bottom: 14px;
   letter-spacing: 0.1em;
   padding-bottom: 4px;
-  border-bottom: 1px dotted #C9B690;
+  border-bottom: 1px dotted var(--line);
 }
 html[data-theme="dark"] body[data-section="financials"] .article-content h2 {
-  color: #E8DCC4;
   border-bottom-color: #E08D4F;
 }
 html[data-theme="dark"] body[data-section="financials"] .article-content h2::before {
   color: #E08D4F;
-}
-html[data-theme="dark"] body[data-section="financials"] .article-content h3 {
-  color: #B8A582;
-  border-bottom-color: #4A3E30;
 }
 
 /* ---- Historiated initial (drop cap) on first paragraph after each H2 ---- */
@@ -1590,17 +1670,17 @@ html[data-theme="dark"] body[data-section="financials"] .article-content code {
   }
 }
 
-/* ---- Mermaid diagrams: printed sand plate in BOTH themes ---- */
+/* ---- Mermaid diagrams: printed pale plate in BOTH themes ---- */
 .mermaid-container {
-  background: #F2E8D0;
-  border: 1px solid #C9B690;
+  background: #FDFBF6;
+  border: 1px solid #C4C8DB;
   margin: 32px 0;
   padding: 22px 24px;
 }
 .mermaid-container .mermaid { background-color: transparent; }
-.mermaid-container .mermaid svg { background-color: #F2E8D0; }
+.mermaid-container .mermaid svg { background-color: #FDFBF6; }
 .mermaid-container .mermaid-caption {
-  color: #6B5840;
+  color: #4B5279;
   font-family: var(--font-display);
   font-size: 10.5px;
   letter-spacing: 0.16em;
@@ -1612,12 +1692,12 @@ body[data-section="financials"] .sef-disclaimer {
   margin: 72px 0 8px;
   padding: 28px 32px;
   background: rgba(184, 88, 37, 0.05);
-  border-top: 1px solid #C9B690;
-  border-bottom: 1px solid #C9B690;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-serif);
   font-size: 13.5px;
   line-height: 1.72;
-  color: #6B5840;
+  color: var(--muted);
 }
 body[data-section="financials"] .sef-disclaimer p {
   margin: 0 0 14px;
@@ -1632,15 +1712,12 @@ body[data-section="financials"] .sef-disclaimer p:last-child {
   text-transform: uppercase;
   color: #B85825;
   padding-top: 12px;
-  border-top: 1px dashed rgba(201, 182, 144, 0.7);
+  border-top: 1px dashed var(--line);
 }
 html[data-theme="dark"] body[data-section="financials"] .sef-disclaimer {
   background: rgba(224, 141, 79, 0.10);
-  border-top-color: #4A3E30;
-  border-bottom-color: #4A3E30;
-  color: #B8A582;
 }
 html[data-theme="dark"] body[data-section="financials"] .sef-disclaimer p:last-child {
   color: #E08D4F;
-  border-top-color: rgba(74, 62, 48, 0.7);
+  border-top-color: var(--line);
 }
