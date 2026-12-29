@@ -9,6 +9,6 @@
     "purity": "node purity.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.59.1"
+    "playwright": "^1.66.1"
   }
 }
