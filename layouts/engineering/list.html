@@ -17,7 +17,7 @@
   <div class="filter-row">
     <button class="active">ALL</button>
     <button>WRITING</button>
-    <button>PROJECT</button>
+    {{ if $projects }}<button>PROJECT</button>{{ end }}
     <button>DIAGRAM</button>
     <span class="sort-label">SORT: DATE ▼</span>
   </div>
